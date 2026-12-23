@@ -1,67 +1,59 @@
 # FaduJobs MCP Server
 
-Official read-only remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for [FaduJobs](https://fadujobs.com) — search live direct-company job openings, hiring companies, and salary benchmarks directly from Claude, Cursor, VS Code, Windsurf, or any Streamable HTTP MCP client.
+Open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for [FaduJobs](https://fadujobs.com) — query live direct-company job openings, hiring companies, and disclosed salary benchmarks directly from Claude, Cursor, VS Code, Windsurf, or any stdio MCP client.
 
-- **Endpoint:** `https://fadujobs.com/mcp` (Streamable HTTP, JSON-RPC 2.0)
-- **Setup Guide & Client Tabs:** [https://fadujobs.com/docs/mcp](https://fadujobs.com/docs/mcp)
-- **Official MCP Registry:** `com.fadujobs/fadujobs`
-- **Glama Connector:** [glama.ai/mcp/connectors/com.fadujobs/fadu-jobs](https://glama.ai/mcp/connectors/com.fadujobs/fadu-jobs)
-- **Auth:** None required — 100% free, read-only, no API key needed
+This repository contains the complete standalone Node.js MCP server (`index.js`) with zero external runtime dependencies, backed directly by the public FaduJobs REST API (`https://fadujobs.com/api`). No API key is required.
 
 ## Available Tools
 
 | Tool | Description |
 |---|---|
-| `search_jobs` | Search live direct-company roles by keyword, skills, category, work mode (`REMOTE` / `HYBRID` / `ONSITE`), country, city, seniority, salary, and freshness |
-| `get_job` | Fetch full structured details for a specific role by slug |
-| `search_companies` | Search hiring companies with active openings |
-| `get_company` | Fetch company profile and live openings summary |
-| `salary_stats` | Query disclosed salary benchmarks by skill, category, and location |
+| `search_jobs` | Search live direct-company jobs with Boolean search operators (`react -senior`, `go OR rust`, `title:staff`) and filters for work mode, country, city, category, seniority, experience, visa sponsorship, and freshness |
+| `get_job` | Fetch structured job details by slug or URL, including sanitized description, must-have / good-to-have skills, disclosed salary, and freshness dates |
+| `search_companies` | Search hiring companies by name, country, remote roles, or startup status |
+| `get_company` | Fetch a company's profile, open role count, and up to 10 current openings |
+| `salary_stats` | Query disclosed yearly salary midpoints and percentiles (`p25`/`p50`/`p75`/`p90`) in `USD`, `INR`, `EUR`, or `GBP` |
 
-## Quick Setup
+## Running Locally
 
-### Claude Desktop / Cursor / Windsurf / VS Code
-
-Add the remote Streamable HTTP endpoint to your MCP client configuration:
-
-```json
-{
-  "mcpServers": {
-    "fadujobs": {
-      "url": "https://fadujobs.com/mcp"
-    }
-  }
-}
-```
-
-For client-specific setup instructions (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, ChatGPT, Codex, and custom clients), see [https://fadujobs.com/docs/mcp](https://fadujobs.com/docs/mcp).
-
-### Run Locally (Stdio / Docker)
-
-For clients that require a local stdio MCP server, run the included zero-dependency bridge directly with Node.js 20+ or Docker:
+### With Node.js (20+)
 
 ```bash
 node index.js
 ```
+
+### With Docker
 
 ```bash
 docker build -t fadujobs-mcp .
 docker run -i --rm fadujobs-mcp
 ```
 
-### Test with `curl`
+### MCP Client Configuration (Claude Desktop / Cursor / Windsurf)
 
-```bash
-curl -sS -X POST https://fadujobs.com/mcp \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_jobs","arguments":{"query":"react","limit":5}}}'
+```json
+{
+  "mcpServers": {
+    "fadujobs": {
+      "command": "node",
+      "args": ["/path/to/fadujobs-mcp/index.js"]
+    }
+  }
+}
 ```
+
+### Environment Variables
+
+| Variable | Default | Description |
+|---|---|---|
+| `FADUJOBS_API_BASE` | `https://fadujobs.com/api` | Base URL for the public FaduJobs REST API |
+| `FADUJOBS_SITE_ORIGIN` | `https://fadujobs.com` | Public web origin used for canonical job and company links |
+| `FADUJOBS_TIMEOUT_MS` | `15000` | HTTP request timeout in milliseconds |
 
 ## Links
 
 - Browse live jobs: [https://fadujobs.com/jobs](https://fadujobs.com/jobs)
-- Check your CV reach privately (zero AI, offline PDF parse): [https://fadujobs.com/cv-check](https://fadujobs.com/cv-check)
+- CV reach check: [https://fadujobs.com/cv-check](https://fadujobs.com/cv-check)
 - Ghost & re-stamped job detection: [https://fadujobs.com/ghost-jobs](https://fadujobs.com/ghost-jobs)
 - Salary benchmarks: [https://fadujobs.com/salaries](https://fadujobs.com/salaries)
 

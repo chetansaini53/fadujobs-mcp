@@ -1,7 +1,7 @@
 {
   "name": "fadujobs-mcp",
-  "version": "1.0.0",
-  "description": "Official read-only stdio-to-HTTP MCP server bridge for FaduJobs (https://fadujobs.com/mcp).",
+  "version": "1.1.0",
+  "description": "Open-source Model Context Protocol (MCP) server for searching live direct-company jobs, hiring companies, and salary benchmarks via the FaduJobs public REST API.",
   "type": "module",
   "main": "index.js",
   "bin": {
@@ -16,9 +16,10 @@
     "jobs",
     "careers",
     "salaries",
+    "hiring",
     "fadujobs"
   ],
-  "homepage": "https://fadujobs.com/docs/mcp",
+  "homepage": "https://fadujobs.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/chetansaini53/fadujobs-mcp.git"
