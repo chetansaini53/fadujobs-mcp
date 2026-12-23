@@ -36,6 +36,19 @@ Add the remote Streamable HTTP endpoint to your MCP client configuration:
 
 For client-specific setup instructions (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, ChatGPT, Codex, and custom clients), see [https://fadujobs.com/docs/mcp](https://fadujobs.com/docs/mcp).
 
+### Run Locally (Stdio / Docker)
+
+For clients that require a local stdio MCP server, run the included zero-dependency bridge directly with Node.js 20+ or Docker:
+
+```bash
+node index.js
+```
+
+```bash
+docker build -t fadujobs-mcp .
+docker run -i --rm fadujobs-mcp
+```
+
 ### Test with `curl`
 
 ```bash

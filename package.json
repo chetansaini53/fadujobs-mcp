@@ -1,0 +1,27 @@
+{
+  "name": "fadujobs-mcp",
+  "version": "1.0.0",
+  "description": "Official read-only stdio-to-HTTP MCP server bridge for FaduJobs (https://fadujobs.com/mcp).",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "fadujobs-mcp": "./index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "jobs",
+    "careers",
+    "salaries",
+    "fadujobs"
+  ],
+  "homepage": "https://fadujobs.com/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chetansaini53/fadujobs-mcp.git"
+  },
+  "license": "MIT"
+}
